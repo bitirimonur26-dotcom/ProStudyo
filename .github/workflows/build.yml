@@ -1,4 +1,4 @@
-name: Build Unsigned ProStudyo IPA
+﻿name: Build Unsigned ProStudyo IPA
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15-intel-intel
+    runs-on: macos-15-intel
 
     steps:
       - name: Checkout repository
