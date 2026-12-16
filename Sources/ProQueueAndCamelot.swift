@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 import PhotosUI
 import UIKit
 
@@ -151,7 +151,7 @@ struct PlaybackQueueSheet: View {
         Set(audioEngine.upNextQueue.map { $0.id })
     }
 
-    private var harmonicSuggestions: [HarmonicSuggestion] {
+    private var harmonicSuggestions: [CamelotHarmonicEngine.HarmonicSuggestion] {
         CamelotHarmonicEngine.shared.compatibleSuggestions(
             for: audioEngine.currentSong,
             allSongs: audioEngine.songs,

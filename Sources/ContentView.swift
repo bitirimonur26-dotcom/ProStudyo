@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 import AVKit
 import AVFoundation
 import UniformTypeIdentifiers
@@ -470,7 +470,7 @@ struct ContentView: View {
                                 .background(design.cyan, in: Capsule())
                         }
                     }
-                    .frame(minWidth: 38, height: 36)
+                    .frame(minWidth: 38, minHeight: 36, maxHeight: 36)
                     .padding(.horizontal, audioEngine.upNextQueue.isEmpty ? 0 : 7)
                     .background(
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
