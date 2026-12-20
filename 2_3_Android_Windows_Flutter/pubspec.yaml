@@ -1,0 +1,26 @@
+name: prostudyo
+description: ProStüdyo — Android 8.0+ ve Windows 11 (Apple ProStüdyo ile Birebir Tasarım & Ortak Profil)
+publish_to: 'none'
+version: 5.7.0+57
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  audioplayers: ^6.1.0
+  file_picker: ^8.1.2
+  http: ^1.2.2
+  path_provider: ^2.1.4
+  shared_preferences: ^2.3.2
+  flutter_secure_storage: ^9.2.2
+  wakelock_plus: ^1.2.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,110 @@
+name: ProStudyo — Build All 4 Targets (iPhone 5s, iOS 16+, Android 8+, Windows 11)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apple-ios16:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 16.4 & Install XcodeGen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          brew install xcodegen
+      - name: Generate & Build ProStudyo iOS 16+
+        working-directory: 1b_Apple_iOS16
+        run: |
+          set -o pipefail
+          xcodegen generate
+          if ! xcodebuild -project ProStudyo.xcodeproj -scheme ProStudyo -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" clean build 2>&1 | tee build_ios16.log; then
+            echo "========== SWIFT / XCODE ERRORS =========="
+            grep -nE "error:|fatal error:" build_ios16.log | head -n 40 || true
+            exit 1
+          fi
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/ProStudyo.app Payload/
+          zip -r ProStudyo-iOS16.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 1b-ProStudyo-iOS16-IPA
+          path: 1b_Apple_iOS16/ProStudyo-iOS16.ipa
+
+  build-apple-iphone5s:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 16.4 & Install XcodeGen
+        run: |
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          brew install xcodegen
+      - name: Generate & Build ProStudyo iPhone 5s (iOS 12.0+)
+        working-directory: 1a_Apple_iPhone5s_iOS12
+        run: |
+          xcodegen generate
+          xcodebuild -project ProStudyo5s.xcodeproj -scheme ProStudyo5s -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" clean build
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/ProStudyo5s.app Payload/
+          zip -r ProStudyo-iPhone5s-iOS12.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 1a-ProStudyo-iPhone5s-IPA
+          path: 1a_Apple_iPhone5s_iOS12/ProStudyo-iPhone5s-iOS12.ipa
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - name: Bootstrap Android Runner (minSdk 26 / compileSdk 35) & Build Universal APK
+        working-directory: 2_3_Android_Windows_Flutter
+        run: |
+          flutter --version
+          cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml.bak
+          flutter create --project-name prostudyo --org com.kisisel --platforms=android .
+          cp /tmp/AndroidManifest.xml.bak android/app/src/main/AndroidManifest.xml
+          for f in android/app/build.gradle.kts android/app/build.gradle; do
+            if [ -f "$f" ]; then
+              sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 26/g' "$f" || true
+              sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 26/g' "$f" || true
+              sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/g' "$f" || true
+              sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 35/g' "$f" || true
+              sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 35/g' "$f" || true
+              sed -i 's/targetSdkVersion flutter.targetSdkVersion/targetSdkVersion 35/g' "$f" || true
+            fi
+          done
+          flutter pub get
+          flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 2-ProStudyo-Android8Plus-APK
+          path: 2_3_Android_Windows_Flutter/build/app/outputs/flutter-apk/app-release.apk
+
+  build-windows11:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - name: Bootstrap Windows Runner & Build Windows 11 Release
+        working-directory: 2_3_Android_Windows_Flutter
+        shell: pwsh
+        run: |
+          flutter --version
+          flutter create --project-name prostudyo --org com.kisisel --platforms=windows .
+          flutter pub get
+          flutter build windows --release
+          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath ProStudyo-Windows11.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 3-ProStudyo-Windows11-ZIP
+          path: 2_3_Android_Windows_Flutter/ProStudyo-Windows11.zip

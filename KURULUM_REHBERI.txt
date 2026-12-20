@@ -1,0 +1,20 @@
+PROSTÜDYO v5.7 — 4 KOLLU ÇOKLU PLATFORM KURULUM REHBERİ
+=======================================================
+1) GitHub'a Gönderme (Windows PowerShell):
+   cd <klasör_yolu>
+   git init
+   git add .
+   git commit -m "ProStudyo v5.7 — 4 Platform + Lounge VU + Supabase Sync"
+   git branch -M main
+   git remote add origin https://github.com/bitirimonur26-dotcom/ProStudyo.git
+   git push -u origin main --force
+
+2) GitHub Actions Çıktıları (Actions sekmesinden indir):
+   - 1a-ProStudyo-iPhone5s-IPA   -> Sideloadly ile iPhone 5s / iOS 12+
+   - 1b-ProStudyo-iOS16-IPA      -> Sideloadly ile iPhone 16 / iOS 16+
+   - 2-ProStudyo-Android8Plus-APK -> Android 8.0+ telefon/tablete atıp kur
+   - 3-ProStudyo-Windows11-ZIP   -> Klasöre çıkarıp ProStudyo.exe çalıştır
+
+3) Ortak Profil (Supabase Canlı Bulut):
+   - SharedLibrary/supabase_setup.sql dosyasını Supabase -> SQL Editor'da çalıştır.
+   - Uygulama -> Ayarlar -> Ortak Profil bölümüne HTTPS URL + Anon Key gir.

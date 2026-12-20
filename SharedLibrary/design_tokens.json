@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "appName": "ProStüdyo",
+  "cardCornerRadius": 24,
+  "vuCalibration": {
+    "minDB": -20.0,
+    "maxDB": 3.0,
+    "zeroVUdBFS": -14.0,
+    "attackAlpha": 0.45,
+    "releaseAlpha": 0.22
+  },
+  "themes": {
+    "Mat Obsidyen": {
+      "isDark": true,
+      "bg": "#0E1015",
+      "surface": "#181B23",
+      "elevated": "#232734",
+      "accent": "#F55C73",
+      "studio": "#FAAE3D",
+      "cyan": "#38CCEB",
+      "textPrimary": "#F8FAFC",
+      "textSecondary": "#94A3B8"
+    },
+    "Sıcak Krem": {
+      "isDark": false,
+      "bg": "#F6F3EC",
+      "surface": "#FFFFFF",
+      "elevated": "#EDE7DB",
+      "accent": "#E04F66",
+      "studio": "#D98A16",
+      "cyan": "#0284C7",
+      "textPrimary": "#14161D",
+      "textSecondary": "#646975"
+    },
+    "Saf Minimal": {
+      "isDark": false,
+      "bg": "#F3F4F7",
+      "surface": "#FFFFFF",
+      "elevated": "#EAEDF2",
+      "accent": "#F55C73",
+      "studio": "#F59E0B",
+      "cyan": "#0284C7",
+      "textPrimary": "#14161D",
+      "textSecondary": "#646975"
+    },
+    "Gece Mavisi": {
+      "isDark": true,
+      "bg": "#0B1220",
+      "surface": "#131D31",
+      "elevated": "#1C2A45",
+      "accent": "#38BDF8",
+      "studio": "#FBBF24",
+      "cyan": "#38CCEB",
+      "textPrimary": "#F8FAFC",
+      "textSecondary": "#94A3B8"
+    }
+  }
+}
